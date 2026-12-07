@@ -1,0 +1,129 @@
+.al-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  gap: 16px;
+  align-items: start;
+}
+.al-layout:has(.al-queue:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.al-row {
+  display: grid;
+  gap: 5px;
+  padding: 14px 17px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+.al-row:hover,
+.al-row[aria-current] {
+  background: #f1f7f7;
+}
+.al-row small,
+.al-detail > a,
+.alert-page .page-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.al-row p {
+  font-size: .875rem;
+}
+.al-pills,
+.al-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.al-detail {
+  padding: 20px;
+  display: grid;
+  gap: 13px;
+}
+.al-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-block: 14px;
+  border-block: 1px solid var(--border);
+}
+.al-meta dt {
+  font-size: .8125rem;
+  color: var(--muted);
+}
+.al-meta dd {
+  margin: 0;
+  font-weight: 540;
+}
+.al-inset,
+.al-error {
+  padding: 12px;
+  background: #edf5f5;
+  border-radius: 7px;
+}
+.al-inset ul {
+  margin-block: 6px;
+}
+.al-history li {
+  border-left: 2px solid #c9dede;
+  padding: 8px 12px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.al-history small,
+.al-identity span {
+  display: block;
+}
+.al-overlay {
+  position: fixed;
+  inset: 0;
+  background: #13283170;
+  z-index: 49;
+}
+.al-dialog {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(96vw, 505px);
+  max-height: 90dvh;
+  overflow: auto;
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+}
+.al-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.al-form {
+  display: grid;
+  gap: 12px;
+}
+.al-form .al-actions {
+  justify-content: flex-end;
+}
+.al-error {
+  background: #fcebec;
+  color: #9a2433;
+}
+.al-identity {
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 7px;
+}
+@media (max-width: 1000px) {
+  .al-layout {
+    grid-template-columns: 1fr;
+  }
+  .al-selected .al-queue {
+    display: none;
+  }
+  .al-layout:not(.al-selected) .al-detail {
+    display: none;
+  }
+}
